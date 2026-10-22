@@ -1,0 +1,181 @@
+
+%
+clear all
+clc
+close all
+addpath(genpath('C:/Users/camer/Desktop/vast_local/mytoolbox'))
+
+
+%load '/Users/zhengchenzang/Desktop/Gbank/plot_script/map_station/data_files/GOM3_grid.mat'
+fname='C:/Users/camer/Desktop/vast_local/mydata/gom3_gridinfo.nc';
+year=2016;
+yearstr=num2str(year);
+x_gom3 = ncread(fname,'x');
+y_gom3 = ncread(fname,'y');
+h_gom3 = ncread(fname,'h');
+
+lon_gom3 = ncread(fname,'lon');
+lat_gom3 = ncread(fname,'lat');
+
+load 'C:/Users/camer/Desktop/vast_local/mydata/xy_coastline.mat'
+
+%load 'C:/Users/camer/Desktop/vast_local/mydata/StandardStaDomain.dat' % domain bry
+
+[StandardStaX,StandardStaY] = sp_proj('1802','forward',SBNMS(:,1),SBNMS(:,2),'m');
+
+% find the water depth in your subdomain %
+ind4Depth = isPointInPolygon([x_gom3,x_gom3],[StandardStaX,StandardStaY]);
+h_subdomain=h_gom3(ind4Depth);
+h_subdomain_mean=mean(h_subdomain);
+%
+Xmin = ceil(min(StandardStaX)/1000)*1000;
+Xmax = floor(max(StandardStaX)/1000)*1000;
+Ymin = ceil(min(StandardStaY)/1000)*1000;
+Ymax = floor(max(StandardStaY)/1000)*1000;
+
+xp = Xmin : 1e3: Xmax;
+yp = Ymin: 1e3: Ymax;
+
+[XP,YP] = meshgrid(xp,yp);
+
+isInSW = isPointInPolygon([XP(:),YP(:)],[StandardStaX,StandardStaY]);
+IndSW = find(isInSW == 1);
+
+figure
+scatter(x_gom3,y_gom3,5,h_gom3,'.')
+caxis([0 300])
+colormap jet(22)
+colorbar
+hold on
+plot(x_coastline,y_coastline,'k-','LineWidth',1)
+plot(StandardStaX,StandardStaY,'c-','linewidth',2)
+
+[StandardStaX,StandardStaY] = sp_proj('1802','forward',WB_Polygon(:,1),WB_Polygon(:,2),'m');
+
+Halifax_x
+-65.36	43.5
+-64.8	44.8
+
+
+% Generate fiscm nml file for ensemble runs
+%
+% changed by John from prep 
+%
+clear all
+clc
+close all
+addpath(genpath('C:/Users/camer/Desktop/vast_local/mytoolbox'))
+
+load 'C:/Users/camer/Desktop/vast_local/mydata/GOM3_grid.mat';
+
+
+fname='C:/Users/camer/Desktop/vast_local/mydata/gom3_gridinfo.nc';
+year=2016;
+yearstr=num2str(year);
+x_gom3 = ncread(fname,'x');
+y_gom3 = ncread(fname,'y');
+h_gom3 = ncread(fname,'h');
+
+lon_gom3 = ncread(fname,'lon');
+lat_gom3 = ncread(fname,'lat');
+
+load 'C:/Users/camer/Desktop/vast_local/mydata/xy_coastline.mat'
+
+%load 'C:/Users/camer/Desktop/vast_local/mydata/StandardStaDomain.dat' % domain bry
+
+load 'C:/Users/camer/Desktop/vast_local/mydata/WB_Polygon.txt'
+
+
+[StandardStaX,StandardStaY] = sp_proj('1802','forward',WB_Polygon(:,1),WB_Polygon(:,2),'m');
+
+
+
+
+% Given coordinates
+% StandardStaX = [...]; % Your values for StandardStaX
+% StandardStaY = [...]; % Your values for StandardStaY
+% x_gom3 = [...]; % Your values for x_gom3
+% y_gom3 = [...]; % Your values for y_gom3
+% h_gom3 = [...]; % Your values for h_gom3
+
+% Find points within the polygon
+inPolygon = inpolygon(x_gom3, y_gom3, StandardStaX, StandardStaY);
+
+% Get the x, y, and h values for points inside the polygon
+x_inside = x_gom3(inPolygon);
+y_inside = y_gom3(inPolygon);
+h_inside = h_gom3(inPolygon);
+
+mean(h_inside)
+hist(h_inside)
+
+% Filter the coordinates where h_inside >= 40
+filterIdx = h_inside > 260;
+x_filtered = x_inside(filterIdx);
+y_filtered = y_inside(filterIdx);
+
+% Convert the filtered coordinates to double
+x_filtered = double(x_filtered);
+y_filtered = double(y_filtered);
+
+% Find the boundary of the filtered points
+S = 0.75; % Shrink factor; adjust as needed
+k = boundary(x_filtered, y_filtered, S);
+
+% Coordinates of the new polygon
+x_polygon = x_filtered(k);
+y_polygon = y_filtered(k);
+
+% Plotting for visualization (optional)
+figure;
+plot(x_gom3, y_gom3, 'b.'); % Original points
+hold on;
+fill(StandardStaX, StandardStaY, 'g', 'FaceAlpha', 0.3); % Original polygon
+plot(x_filtered, y_filtered, 'ro'); % Filtered points
+plot(x_polygon, y_polygon, 'k-', 'LineWidth', 1.5); % New polygon
+plot(x_coastline,y_coastline,'k-','LineWidth',1)
+legend('Depth Coordinates', 'SBNMS', '40 m or less', 'Stellwagen Bank');
+axis equal;  % This ensures equal data unit lengths along each axis direction
+
+ax = gca;  % Get the current axes handle
+
+% % Get the x and y ticks
+% xTicks = ax.XTick;
+% yTicks = ax.YTick;
+% 
+% % Convert xTicks to longitude using the lower yLim value as a constant
+% [lonXTicks, ~] = sp_proj('1802', 'inverse', xTicks, repmat(yLim(1), size(xTicks)), 'm');
+% 
+% % Convert yTicks to latitude using the lower xLim value as a constant
+% [~, latYTicks] = sp_proj('1802', 'inverse', repmat(xLim(1), size(yTicks)), yTicks, 'm');
+% 
+% % Set the tick labels to the converted values
+% ax.XTickLabel = arrayfun(@(x) sprintf('%.2f', x), lonXTicks, 'UniformOutput', false);
+% ax.YTickLabel = arrayfun(@(x) sprintf('%.2f', x), latYTicks, 'UniformOutput', false);
+% 
+% xlabel('Longitude');
+% ylabel('Latitude');
+% 
+
+
+% Concatenate the two columns
+data_to_save = [x_polygon, y_polygon];
+
+% Save to CSV file
+filename = 'WB_deep_sp.csv';
+writematrix(data_to_save, filename);
+
+
+
+[lon_polygon, lat_polygon] = sp_proj('1802', 'inverse', x_polygon, y_polygon, 'm');
+
+% Concatenate the two columns of converted coordinates
+latlon_data = [lon_polygon, lat_polygon];
+
+% Save to CSV file
+filename_latlon = 'WB_deep_latlon.csv';
+writematrix(latlon_data, filename_latlon);
+
+
+
+

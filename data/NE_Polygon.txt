@@ -1,0 +1,7 @@
+ % New England shelf square for Mark's analysis 
+-71.55	40.50
+-71.55	41.20
+-69.50	41.20
+-69.50	40.50
+-71.55	40.50
+

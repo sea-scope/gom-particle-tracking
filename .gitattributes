@@ -1,0 +1,8 @@
+# Shell scripts run on poseidon: always LF, whatever core.autocrlf says
+*.sh text eol=lf
+# Binary files: never touch
+*.mat binary
+*.png binary
+*.gif binary
+*.tif binary
+*.pdf binary
