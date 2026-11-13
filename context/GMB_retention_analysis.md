@@ -77,6 +77,44 @@ In GMB_200, exposure time varies more between years than first-exit retention do
 
 **Exposure time in GMB_150** averages 49.4 days and is compressed near the top of its range (annual means 34–57 days), so it separates years less well than GMB_150 retention (standard deviation of annual means 3.5 against 9.4 days).
 
+## WP10 predictor: trailing 28-day exposure (from 2026-11-08)
+
+WP10 compares retention with SPUE in 2-week bins (bin 3 = Jul 29–Aug 11 through bin 7 = Sep 23–Oct 6, the same calendar dates every year) and in an annual Aug 1–Sep 30 window. From 2026-11-08 the retention value looks back 28 days from each SPUE day:
+
+- For a SPUE day t, take the release made on t − 28 and follow it through days 1–28; day 28 is t.
+- A bin or window value is the mean over its SPUE days. Each day has its own release, so a 2-week bin averages 14 releases (about one spring–neap cycle). Bin 3 uses releases Jul 1–14; the annual window uses Jul 4–Sep 2.
+- 28 days is the longest look-back the Jul 1–Sep 30 releases allow for bin 3.
+
+It replaces the earlier window (lag4wk): 60-day GMB_200 exposure averaged over the 28 releases before the SPUE window, which runs 6–7 weeks past the window.
+
+Three measures were compared on their own properties, without SPUE (2026-11-08):
+
+| Measure, annual window (Aug 1–Sep 30) | GoM3 mean (range) | GoM4 mean (range) | GoM3 bin variance within years | 2016 GoM4 / GoM3 | GoM4 years outside the GoM3 range |
+| --- | --- | --- | --- | --- | --- |
+| Mean fraction inside GMB_200, days 1–28 | 0.115 (0.055–0.201) | 0.028 (0.024–0.032) | 59% | 0.44 | 7 of 7 |
+| Fraction never left GMB_150 by day 28 | 0.68 (0.08–0.85) | 0.28 (0.003–0.60) | 38% | 0.94 | 2 of 7 |
+| Fraction inside GMB_150 on day 28 | 0.81 (0.69–0.96) | 0.84 (0.75–0.87) | 45% | 1.05 | 0 of 7 |
+
+**Decision:** WP10 uses the fraction inside GMB_150 on the SPUE day, untransformed, with the never-left fraction as a sensitivity.
+- Presence in the whale polygon on the survey day is what matters for foraging; brief crossings of the 150 m isobath do not.
+- It needs no transform, varies from fortnight to fortnight in both eras, and GoM3 and GoM4 give similar values.
+- The day-28 snapshot depends on tidal phase. Snapshots are saved at the same clock time each day, so the tidal phase shifts about 50 minutes per day and the 14 releases in a bin sample a full tidal cycle; the bin mean averages it out.
+- Its annual range is narrow (0.69–0.96), so the 2-week analysis has more contrast than the annual one.
+
+The never-left fraction collapses in a few years (2003, 2011, 2014–2016). These are years when the particle cloud crossed the 150 m isobath at least once; most particles were back inside by day 28 (2011: 8% never left, 69% inside on day 28).
+
+A day-28 count in GMB_200 is not usable: by day 28 every particle has left the deep core at least once, and none is inside on day 28 in 77% of GoM3 releases. The core empties within about a week while most particles stay inside the 150 m isobath.
+
+*[Figure 6: Context/NARW/retention_trailing28/decay_fig1_examples.png]*
+
+*Figure 6. How a release's particles leave the basin: never left / inside that day, for GMB_200 and GMB_150, days 0–60 after release. Four example years (GoM3 high 2012, median 1993, low 2011; GoM4 median 2016). Thin lines are the 61 releases whose day 28 falls in Aug 1–Sep 30; thick lines their mean; dashed line day 28, the SPUE day.*
+
+*[Figure 7: Context/NARW/retention_trailing28/fig1_annual_candidates.png]*
+
+*Figure 7. Annual values of the earlier window (lag4wk) and the three 28-day measures, Aug 1–Sep 30 SPUE window. Blue: GoM3; orange: GoM4; 2016 in both.*
+
+Scripts: GMB_retention_trailing28.R (the measures and their comparison) and GMB_retention_decay_explore.R (decay curves by bin and year); output in Context/NARW/retention_trailing28/.
+
 ## Comparison with the 2025 analysis
 
 The corrected and 2025 values are weakly related: r = 0.34 across releases and 0.40 across annual means, with rank correlations of 0.25 and 0.26.
@@ -142,6 +180,6 @@ The 2025 summary table (by FVCOM model and diapause depth) is superseded. GoM4 i
 - **Tidal sampling:** Positions are saved at the same clock time each day, so they sample the tide at a slowly shifting phase. This adds day-to-day noise to exposure time.
 - **Coverage:** 1 m above bottom only, in both FVCOM eras; the 20 m above bottom scenario is not repeated. GoM3 and GoM4 differ strongly for the same year (GoM4 section), so values from one era do not carry over to the other.
 - **Survival curves:** daily survival and occupancy curves for every release are in PT_retention_curves_GMB_superD_Forward_Jul.csv (GoM3) and PT_retention_curves_GMB_gom4_superD_Forward_Jul.csv (GoM4). Example and period-average survival curves, and an e-folding retention time that is not capped at 60 days, can be made from those files.
-- **WP10:** the habitat model's retention test (H3) used the 2025 values. It is refit on GoM3 with log GMB_200 exposure. GoM4 values add a 2017–2020 projection and an era check, but they lie below the GoM3 range.
+- **WP10:** the habitat model's retention test (H3) used the 2025 values. It was refit on GoM3 with log GMB_200 exposure; from 2026-11-08 it uses the fraction inside GMB_150 on the SPUE day (section above). GoM4 values add a 2017–2020 projection and an era check, but they lie below the GoM3 range.
 
-**Files.** Per-release results: PT_retention_GMB_superD_Forward_Jul.csv (GoM3) and PT_retention_GMB_gom4_superD_Forward_Jul.csv (GoM4), in SPM_calanus_biomass/Context/NARW. Figures and tables: PT_workflow/r/retention/GMB_retention_v3.R (GoM3) and GMB_retention_gom4_QC.R (GoM4 checks, Figure 5). MATLAB post-processing: PT_workflow/matlab/postprocess/CINAR/PT_GMB_retention_v3.m.
+**Files.** Per-release results: PT_retention_GMB_superD_Forward_Jul.csv (GoM3) and PT_retention_GMB_gom4_superD_Forward_Jul.csv (GoM4), in SPM_calanus_biomass/Context/NARW. Figures and tables: PT_workflow/r/retention/GMB_retention_v3.R (GoM3) and GMB_retention_gom4_QC.R (GoM4 checks, Figure 5). WP10 trailing 28-day file: GMB_retention_trailing28.R → Context/NARW/PT_retention_trailing28_GMB_superD_Jul.csv. MATLAB post-processing: PT_workflow/matlab/postprocess/CINAR/PT_GMB_retention_v3.m.
