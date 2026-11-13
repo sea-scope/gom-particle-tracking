@@ -4,10 +4,10 @@
 
 clc; clear; close all;
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
-datapath = 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/';
+datapath = [pt_root() '/data/'];
 outpath  = 'C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/R/CINAR/';
 
 %% Read simulation metadata from directory name and namelist

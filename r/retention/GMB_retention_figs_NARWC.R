@@ -55,8 +55,8 @@ library(ggplot2)
 
 # ---- Settings ------------------------------------------------------------------------------
 
-narw_dir <- "C:/Users/camer/Desktop/SPM_calanus_biomass/Context/NARW"
-pt_dir   <- "C:/Users/camer/Desktop/Particle_Tracking/PT_workflow"
+narw_dir <- "outputs/retention"
+pt_dir   <- "."
 
 gom3_curves  <- file.path(narw_dir, "PT_retention_curves_GMB_superD_Forward_Jul.csv")
 gom4_curves  <- file.path(pt_dir, "experiments/GMB_gom4_superD_Forward_Jul/PT_retention_curves_GMB_gom4_superD_Forward_Jul.csv")

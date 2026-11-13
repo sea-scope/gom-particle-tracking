@@ -3,8 +3,8 @@ clc;clear
 %%addpath('/Users/zhengchenzang/Desktop/Gbank/plot_script/map_station/data_files')
 %%addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GOM3_coast.mat'
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
+load [pt_root() '/data/GOM3_coast.mat']
+addpath(genpath([pt_root() '/matlab/toolbox']))
 
 tstart=datenum(2016,01,01); tend=datenum(2016,06,01);
 

@@ -9,10 +9,10 @@ clc
 close all
 
 % add paths to load files
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
-fname='C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
+fname=[pt_root() '/data/gom3_gridinfo.nc'];
 
 x_gom3 = ncread(fname,'x');
 y_gom3 = ncread(fname,'y');
@@ -21,7 +21,7 @@ h_gom3 = ncread(fname,'h');
 lon_gom3 = ncread(fname,'lon');
 lat_gom3 = ncread(fname,'lat');
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
+load [pt_root() '/data/xy_coastline.mat']
 
 %load 'SBNMS.csv'
 load 'SBNMS_40m_latlon.csv'
@@ -161,7 +161,7 @@ for Month = 6 : -1 : 3    %
          DateStr = [num2str(Year),MonthStr,DayStr];                 
          
          % for depth_keeping runs
-         directory = ['C:/Users/camer/Desktop/Particle_Tracking/no_bio_depth_keeping',num2str(year),'/standardsta_fit_',DateStr];
+         directory = [[pt_work() '/no_bio_depth_keeping'],num2str(year),'/standardsta_fit_',DateStr];
 
          mkdir(directory)
          cd(directory)
@@ -330,7 +330,7 @@ for k = 1:length(openFids)
     fclose(openFids(k));
 end
 
-cd 'C:/Users/camer/Desktop/Particle_Tracking'
+cd pt_work()
 
 end
 

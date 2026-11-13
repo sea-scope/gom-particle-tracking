@@ -2,20 +2,20 @@ clc; clear; close all;
 set(0, 'DefaultFigureRenderer', 'painters');
 
 % Add paths (local version)
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'));
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'));
+addpath(genpath([pt_root() '/matlab/toolbox']));
+addpath(genpath([pt_root() '/data']));
 
 % Load region and station data
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/Browns_line.txt');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/Halifax_line.txt');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/JB_deep_latlon.csv');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GeorgesNEC_deep_latlon.csv');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_150_latlon.csv');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_200_latlon.csv');  % <– added
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/BOF_latlon.csv');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/WSS_broad.csv');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/EGOM_broad.csv');
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/JB_250_latlon.csv');
+load([pt_root() '/data/Browns_line.txt']);
+load([pt_root() '/data/Halifax_line.txt']);
+load([pt_root() '/data/JB_deep_latlon.csv']);
+load([pt_root() '/data/GeorgesNEC_deep_latlon.csv']);
+load([pt_root() '/data/GMB_150_latlon.csv']);
+load([pt_root() '/data/GMB_200_latlon.csv']);  % <– added
+load([pt_root() '/data/BOF_latlon.csv']);
+load([pt_root() '/data/WSS_broad.csv']);
+load([pt_root() '/data/EGOM_broad.csv']);
+load([pt_root() '/data/JB_250_latlon.csv']);
 
 % Halifax H2 location
 H2 = [-63.3167 44.2667];

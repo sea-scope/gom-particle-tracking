@@ -6,12 +6,12 @@
 clear all
 clc
 close all
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GOM3_grid.mat';
+load [pt_root() '/data/GOM3_grid.mat'];
 
 
-fname='C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
+fname=[pt_root() '/data/gom3_gridinfo.nc'];
 year=2016;
 yearstr=num2str(year);
 x_gom3 = ncread(fname,'x');
@@ -21,14 +21,14 @@ h_gom3 = ncread(fname,'h');
 lon_gom3 = ncread(fname,'lon');
 lat_gom3 = ncread(fname,'lat');
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
+load [pt_root() '/data/xy_coastline.mat']
 
 %load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/StandardStaDomain.dat' % domain bry
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/JB_Polygon.txt'
+load [pt_root() '/data/JB_Polygon.txt']
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/Browns_line.txt'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/Halifax_line.txt'
+load [pt_root() '/data/Browns_line.txt']
+load [pt_root() '/data/Halifax_line.txt']
 
 
 

@@ -3,9 +3,9 @@ clc;clear
 %%addpath('/Users/zhengchenzang/Desktop/Gbank/plot_script/map_station/data_files')
 %%addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GOM3_coast.mat'
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+load [pt_root() '/data/GOM3_coast.mat']
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 
 %% could create a for loop here to itiveraly go into multiple directories separated by date
@@ -61,7 +61,7 @@ XY_result(XY_result <= NumThrd) = nan;
 XY_resultd(XY_resultd <= NumThrd) = nan;
   
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking'))
+addpath(genpath(pt_work()))
   
 load 'SBNMS_40m_latlon.csv'
 load 'WB_Polygon.txt'

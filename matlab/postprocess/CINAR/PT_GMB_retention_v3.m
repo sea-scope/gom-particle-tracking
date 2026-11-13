@@ -55,9 +55,9 @@ end
 fprintf('run_location = %s\n', run_location);
 
 if strcmp(run_location, 'local')
-    poly_dir = 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data';
+    poly_dir = [pt_root() '/data'];
     % test folder: 6 releases with known 2025 answers in its PT_retention.csv
-    exp_dir  = 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/test_releases/GMB_gom4_superD_Forward';
+    exp_dir  = [pt_root() '/data/test_releases/GMB_gom4_superD_Forward'];
     exp_name = 'TEST_superD';
 elseif strcmp(run_location, 'ulysse3')
     poly_dir = '/srv/jilab-rw/cthompson/mydata';

@@ -2,11 +2,11 @@
 clearvars; clc; close all;
 
 % Add necessary paths
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 % Load grid data
-fname = 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
+fname = [pt_root() '/data/gom3_gridinfo.nc'];
 
 x_gom3 = ncread(fname, 'x');
 y_gom3 = ncread(fname, 'y');
@@ -15,7 +15,7 @@ lon_gom3 = ncread(fname, 'lon');
 lat_gom3 = ncread(fname, 'lat');
 
 % Load coastline data
-load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat')
+load([pt_root() '/data/xy_coastline.mat'])
 
 %% Generate Ellipse
 

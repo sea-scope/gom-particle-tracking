@@ -4,8 +4,8 @@
 
 
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 addpath(genpath('/vortexfs1/home/cameron.thompson/mydata'))
 addpath(genpath('/vortexfs1/home/cameron.thompson/mytoolbox'))

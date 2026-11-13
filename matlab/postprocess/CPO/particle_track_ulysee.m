@@ -8,8 +8,8 @@ clc;clear
 % seemingly can't insert a year line into the .nc files to extract later,
 % must updat year manually
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 
 addpath(genpath('/vortexfs1/home/cameron.thompson/mydata'))

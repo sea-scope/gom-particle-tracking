@@ -13,7 +13,7 @@ Copy only the command, never the prompt's `$`, and replace every `<...>` placeho
 ## 1. Inputs (MATLAB, local)
 
 1. Copy the closest ensemble script in `matlab/setup/CINAR/` to `Ensemble_<EXP>.m`; set years, release window, depth settings, forcing (README section 6).
-2. Set the output folder (line ~191) to `.../PT_workflow/experiments/<EXP>/<EXP>/no_bio_depth_keeping<year>/...`.
+2. Set the output folder (line ~191) to `[pt_root() '/experiments/<EXP>/<EXP>/no_bio_depth_keeping<year>/...']`.
 3. Run it.
 4. GoM4 twin of a GoM3 run: diff the inputs (`hpc/check_gom4_inputs.sh`; edit its expected counts and dates first). Expect only the `forcing_file` line to differ.
 5. Copy `hpc/sbatch_fiscm_array_template.sh` to `experiments/<EXP>/sbatch_fiscm_<EXP>.sh`; set `--job-name`, `--output` and `INPUT_DIR`.
@@ -21,7 +21,7 @@ Copy only the command, never the prompt's `$`, and replace every `<...>` placeho
 ## 2. Transfer (local)
 
 ```bash
-cd /drives/c/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments
+cd /drives/c/Users/camer/sea-scope/gom-particle-tracking/experiments
 tar -czf <EXP>.tar.gz --exclude=QC <EXP>
 scp <EXP>.tar.gz cameron.thompson@poseidon.whoi.edu:/vortexfs1/scratch/cameron.thompson/
 ```
@@ -96,7 +96,7 @@ tail -f logs/GMB_ret_v3_<JOBID>.out           # Ctrl+C before typing anything el
 
 Pass: `<N> release folders`, missing 0, truncated 0, bad particles 0. "Seeds outside GMB_200 at day 0" = every release is expected (tide moves ~3% across the edge before the first snapshot).
 
-If the script or sbatch changed, first copy them up (local, from `PT_workflow/`):
+If the script or sbatch changed, first copy them up (local, from the repo root):
 `scp matlab/postprocess/CINAR/PT_GMB_retention_v3.m hpc/sbatch_retention_v3.sh cameron.thompson@poseidon.whoi.edu:/vortexfs1/share/jilab/cthompson/BOF_PT/`
 
 **Connectivity**: README section 12.
@@ -106,7 +106,7 @@ If the script or sbatch changed, first copy them up (local, from `PT_workflow/`)
 ```bash
 R=cameron.thompson@poseidon.whoi.edu:/vortexfs1/share/jilab/cthompson/BOF_PT/PT_output/<EXP>
 scp $R/PT_retention_<EXP>.csv        /drives/c/Users/camer/Desktop/SPM_calanus_biomass/Context/NARW/
-scp $R/PT_retention_curves_<EXP>.csv /drives/c/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments/<EXP>/
+scp $R/PT_retention_curves_<EXP>.csv /drives/c/Users/camer/sea-scope/gom-particle-tracking/experiments/<EXP>/
 ```
 
 ## 9. QC and record (RStudio, local)

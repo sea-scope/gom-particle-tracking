@@ -1,6 +1,6 @@
 restoredefaultpath;                      % Reset to default paths
 rehash toolboxcache;                     % Refresh toolbox cache
-cd('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments');  % Change directory
+cd([pt_root() '/experiments']);  % Change directory
 
 % Generate fiscm nml file for ensemble runs
 %
@@ -11,10 +11,10 @@ clear all
 clc
 close all
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
-fname='C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
+fname=[pt_root() '/data/gom3_gridinfo.nc'];
 
 x_gom3 = ncread(fname,'x');
 y_gom3 = ncread(fname,'y');
@@ -23,12 +23,12 @@ h_gom3 = ncread(fname,'h');
 lon_gom3 = ncread(fname,'lon');
 lat_gom3 = ncread(fname,'lat');
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_200_sp.csv'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_150_sp.csv'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_200_latlon.csv'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_150_latlon.csv'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GeorgesNEC_deep_sp.csv'
+load [pt_root() '/data/xy_coastline.mat']
+load [pt_root() '/data/GMB_200_sp.csv']
+load [pt_root() '/data/GMB_150_sp.csv']
+load [pt_root() '/data/GMB_200_latlon.csv']
+load [pt_root() '/data/GMB_150_latlon.csv']
+load [pt_root() '/data/GeorgesNEC_deep_sp.csv']
 
 GMB_x = GMB_200_sp(:,1);
 GMB_y = GMB_200_sp(:,2);

@@ -19,3 +19,6 @@ experiments/**/PT_retention_curves_*.csv
 .Rproj.user/
 desktop.ini
 Thumbs.db
+
+# Local staging folder for generated FISCM inputs (pt_work.m)
+/work/

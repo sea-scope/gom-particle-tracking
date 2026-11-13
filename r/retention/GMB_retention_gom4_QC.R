@@ -48,17 +48,17 @@ library(ggplot2)
 
 # ---- Settings ------------------------------------------------------------------------------
 
-narw_dir  <- "C:/Users/camer/Desktop/SPM_calanus_biomass/Context/NARW"    # read only
+narw_dir  <- "outputs/retention"    # read only
 
 # GoM4 file: the full run once it is in Context/NARW; until then the 2016-only file from the
 # first-year check (RUNBOOK step 7)
 gom4_full <- file.path(narw_dir, "PT_retention_GMB_gom4_superD_Forward_Jul.csv")
-gom4_2016 <- "C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments/GMB_gom4_superD_Forward_Jul/QC/PT_retention_GMB_gom4_superD_Forward_Jul_2016only.csv"
+gom4_2016 <- "experiments/GMB_gom4_superD_Forward_Jul/QC/PT_retention_GMB_gom4_superD_Forward_Jul_2016only.csv"
 gom4_file <- if (file.exists(gom4_full)) gom4_full else gom4_2016
 gom3_file <- file.path(narw_dir, "PT_retention_GMB_superD_Forward_Jul.csv")
 old_file  <- file.path(narw_dir, "PT_retention_all.csv")
 
-out_dir   <- "C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments/GMB_gom4_superD_Forward_Jul/QC"
+out_dir   <- "experiments/GMB_gom4_superD_Forward_Jul/QC"
 dir.create(out_dir, showWarnings = FALSE)
 
 exp_gom4   <- "GMB_gom4_superD_Forward_Jul"

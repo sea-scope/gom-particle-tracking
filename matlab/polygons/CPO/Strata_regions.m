@@ -9,8 +9,8 @@ clc; clear; close all
 load EMstrata_v4.mat
 
 %% Plotting Strata and Regions
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 
 CMTS_box = [-69.3755, 43.7680;  % First corner

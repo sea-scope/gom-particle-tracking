@@ -18,10 +18,11 @@ rm(list = ls())
 
 # Set working directory (adjust if needed)
 
-setwd("C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_output_record")
+source("settings.R")   # PT_RECORD_DIR, PT_FIGURE_DIR, PT_COMBINED_FILE
+setwd(PT_RECORD_DIR)
 
 # Read data
-data <- read.csv("combined_PT_data.csv")
+data <- read.csv(PT_COMBINED_FILE)
 data$EXPERIMENT <- str_replace_all(data$EXPERIMENT, regex("forward", ignore_case = TRUE), "Forward")
 data$EXPERIMENT <- str_replace_all(data$EXPERIMENT, regex("15M", ignore_case = TRUE), "15m")
 
@@ -169,7 +170,7 @@ seasonal_combined <- ggplot(data_long, aes(x = DOY, y = Mean, group = Metric)) +
 print(seasonal_combined)
 
 
-setwd("C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_ouput_figures")
+setwd(PT_FIGURE_DIR)
 
 
 ggsave(

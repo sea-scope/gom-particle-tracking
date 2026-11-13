@@ -2,8 +2,8 @@
 clc; clear; close all;
 
 %% Paths
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 %% Load EM strata and extract GOM boundaries
 load EMstrata_v4.mat
@@ -55,9 +55,9 @@ end
 [StandardStaX, StandardStaY] = sp_proj('1802', 'forward', gom_x, gom_y, 'm');
 
 %% Load FVCOM grid and coastline
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GOM3_grid.mat';
-fname = 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
+load [pt_root() '/data/GOM3_grid.mat'];
+fname = [pt_root() '/data/gom3_gridinfo.nc'];
+load [pt_root() '/data/xy_coastline.mat']
 
 x_gom3 = ncread(fname,'x');
 y_gom3 = ncread(fname,'y');

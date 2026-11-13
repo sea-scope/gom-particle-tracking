@@ -2,7 +2,7 @@
 # check_gom4_inputs.sh -- compare the GoM4 Jul inputs with the GoM3 Jul inputs BEFORE submitting.
 #
 # Usage: bash check_gom4_inputs.sh <GoM3 inner folder> <GoM4 inner folder>
-#   Locally (Git Bash, from PT_workflow/experiments) once both input sets are generated, or on
+#   Locally (Git Bash, from the repo's experiments/ folder) once both input sets are generated, or on
 #   poseidon from /vortexfs1/share/jilab/cthompson/BOF_PT/PT_output, where each experiment's
 #   namelists sit next to its outputs (local inputs are deleted after upload):
 #   bash ../../hpc/check_gom4_inputs.sh \

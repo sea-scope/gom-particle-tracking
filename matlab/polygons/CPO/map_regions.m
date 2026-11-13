@@ -12,11 +12,11 @@ close all
 
 
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/nwa_subregion'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
+addpath(genpath([pt_root() '/data/nwa_subregion']))
 %load '/Users/zhengchenzang/Desktop/Gbank/plot_script/map_station/data_files/GOM3_grid.mat'
-fname='C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
+fname=[pt_root() '/data/gom3_gridinfo.nc'];
 
 
 x_gom3 = ncread(fname,'x');
@@ -26,7 +26,7 @@ h_gom3 = ncread(fname,'h');
 lon_gom3 = ncread(fname,'lon');
 lat_gom3 = ncread(fname,'lat');
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
+load [pt_root() '/data/xy_coastline.mat']
 
 %load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/StandardStaDomain.dat' % domain bry
 

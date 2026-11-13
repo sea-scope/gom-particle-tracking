@@ -5,8 +5,8 @@ clc;clear; close all;
 set(0, 'DefaultFigureRenderer', 'painters');
 
 % if runnning localy use these paths
- addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
- addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+ addpath(genpath([pt_root() '/matlab/toolbox']))
+ addpath(genpath([pt_root() '/data']))
 % 
 %addpath(genpath('C:\Users\camer\Desktop\Particle_Tracking\test\no_bio_depth_keeping2016'))
 

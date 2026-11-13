@@ -1,8 +1,8 @@
 clc; clear; close all;
 
 %% Add paths for any local toolbox dependencies if needed
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 %% Get list of subdirectories matching the expected pattern
 main_dir = pwd;

@@ -37,7 +37,7 @@ library(ggplot2)
 
 # ---- Paths --------------------------------------------------------------------------------
 
-base_dir <- "C:/Users/camer/Desktop/SPM_calanus_biomass/Context/NARW"
+base_dir <- "outputs/retention"
 new_file <- file.path(base_dir, "PT_retention_GMB_superD_Forward_Jul.csv")
 old_file <- file.path(base_dir, "PT_retention_all.csv")
 out_dir  <- file.path(base_dir, "retention_v3")

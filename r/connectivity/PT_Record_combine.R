@@ -9,7 +9,12 @@ library(dplyr)
 
 # Set directory where CSV files are located
 #data_dir <- "C:\\Users\\camer\\Desktop\\Particle_Tracking/CINAR_results/PT_output_record"
-data_dir <- "C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_output_record"
+source("settings.R")   # PT_RECORD_DIR, PT_FIGURE_DIR, PT_COMBINED_FILE
+data_dir <- PT_RECORD_DIR
+
+# The combined file is written into this repo (outputs/connectivity/), where the
+# analyses take it from. Set before setwd() below changes the working directory.
+out_file <- PT_COMBINED_FILE
 
 setwd(data_dir)
 
@@ -42,7 +47,7 @@ all_data <- bind_rows(lapply(csv_files, function(file) {
 }))
 
 # Save combined data
-write.csv(all_data, file = file.path(data_dir, "combined_PT_data.csv"), row.names = FALSE)
+write.csv(all_data, file = out_file, row.names = FALSE)
 
 # Display the first few rows
 head(all_data)

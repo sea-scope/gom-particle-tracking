@@ -31,21 +31,21 @@ disp(data_table(1:3, :));
 % Just change 'data_table' to whatever your variable is called
 
 %% Add paths (adjust for your system)
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 %% Load polygon coordinate files
 fprintf('Loading polygon coordinate files...\n');
 
 % Load all coordinate files
-Browns_line = load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/Browns_line.txt');
-Halifax_line = load('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/Halifax_line.txt');
-JB_deep_latlon = readmatrix('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/JB_deep_latlon.csv');
-GeorgesNEC_deep_sp = readmatrix('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GeorgesNEC_deep_sp.csv');
-GMB_150_sp = readmatrix('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_150_sp.csv');
-BOF_latlon = readmatrix('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/BOF_latlon.csv');
-WSS_broad = readmatrix('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/WSS_broad.csv');
-EGOM_broad = readmatrix('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/EGOM_broad.csv');
+Browns_line = load([pt_root() '/data/Browns_line.txt']);
+Halifax_line = load([pt_root() '/data/Halifax_line.txt']);
+JB_deep_latlon = readmatrix([pt_root() '/data/JB_deep_latlon.csv']);
+GeorgesNEC_deep_sp = readmatrix([pt_root() '/data/GeorgesNEC_deep_sp.csv']);
+GMB_150_sp = readmatrix([pt_root() '/data/GMB_150_sp.csv']);
+BOF_latlon = readmatrix([pt_root() '/data/BOF_latlon.csv']);
+WSS_broad = readmatrix([pt_root() '/data/WSS_broad.csv']);
+EGOM_broad = readmatrix([pt_root() '/data/EGOM_broad.csv']);
 
 %% Prepare EcoMon shape objects
 fprintf('Loading EcoMon polygons...\n');

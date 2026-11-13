@@ -1,5 +1,5 @@
 
-rm(list = ls())
+rm(list = setdiff(ls(), c("PT_RECORD_DIR", "PT_FIGURE_DIR", "PT_COMBINED_FILE")))   # keep the settings.R paths
 
 # Load required libraries
 library(ggplot2)
@@ -10,15 +10,16 @@ library(ggpubr)
 
 # Set working directory (adjust if needed)
 
-setwd("C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_output_record")
+source("settings.R")   # PT_RECORD_DIR, PT_FIGURE_DIR, PT_COMBINED_FILE
+setwd(PT_RECORD_DIR)
 
 # Read data
-data <- read.csv("combined_PT_data.csv")
+data <- read.csv(PT_COMBINED_FILE)
 data$EXPERIMENT <- str_replace_all(data$EXPERIMENT, regex("forward", ignore_case = TRUE), "Forward")
 data$EXPERIMENT <- str_replace_all(data$EXPERIMENT, regex("15M", ignore_case = TRUE), "15m")
 
 
-rdata <- read.csv("combined_PT_data.csv")
+rdata <- read.csv(PT_COMBINED_FILE)
 data <- filter(data, EXPERIMENT %in% c("GMB_15_Back", "GMB_gom4_15_Back"))
 
 
@@ -121,7 +122,7 @@ p <- ggplot(plot_data_long, aes(x = Year, y = Metric, fill = Value)) +
   scale_x_continuous(breaks = seq(1980, 2025, by = 5))
 print(p)
 
-setwd("C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_ouput_figures")
+setwd(PT_FIGURE_DIR)
 
 
 
@@ -149,7 +150,7 @@ ggsave(
 ####################
 
 
-rm(list = ls())
+rm(list = setdiff(ls(), c("PT_RECORD_DIR", "PT_FIGURE_DIR", "PT_COMBINED_FILE")))   # keep the settings.R paths
 
 # Load required libraries
 library(ggplot2)
@@ -159,14 +160,14 @@ library(stringr)
 library(ggpubr)
 
 # Set working directory (adjust if needed)
-setwd("C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_output_record")
+setwd(PT_RECORD_DIR)
 
 # Read data
-data <- read.csv("combined_PT_data.csv")
+data <- read.csv(PT_COMBINED_FILE)
 data$EXPERIMENT <- str_replace_all(data$EXPERIMENT, regex("forward", ignore_case = TRUE), "Forward")
 data$EXPERIMENT <- str_replace_all(data$EXPERIMENT, regex("15M", ignore_case = TRUE), "15m")
 
-rdata <- read.csv("combined_PT_data.csv")
+rdata <- read.csv(PT_COMBINED_FILE)
 data <- filter(data, EXPERIMENT %in% c("GMB_15_Back", "GMB_gom4_15_Back"))
 
 unique(data$EXPERIMENT)
@@ -267,7 +268,7 @@ p <- ggplot(plot_data_long, aes(x = Year, y = Metric, fill = Value)) +
 
 print(p)
 
-setwd("C:/Users/camer/OneDrive - Woods Hole Oceanographic Institution/CINAR_results/PT_ouput_figures")
+setwd(PT_FIGURE_DIR)
 
 ggsave(
   filename = "PT_interannual_day40_GMB_15_Back.png",

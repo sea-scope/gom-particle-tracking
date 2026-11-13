@@ -1,7 +1,7 @@
 
 restoredefaultpath;                      % Reset to default paths
 rehash toolboxcache;                     % Refresh toolbox cache
-cd('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments');  % Change directory
+cd([pt_root() '/experiments']);  % Change directory
 
 
 % Generate fiscm nml file for ensemble runs
@@ -17,11 +17,11 @@ close all
 
 
 
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 %load '/Users/zhengchenzang/Desktop/Gbank/plot_script/map_station/data_files/GOM3_grid.mat'
-fname='C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom4_gridinfo.nc';
+fname=[pt_root() '/data/gom4_gridinfo.nc'];
 
 
 x_gom3 = ncread(fname,'x');
@@ -31,10 +31,10 @@ h_gom3 = ncread(fname,'h');
 lon_gom3 = ncread(fname,'lon');
 lat_gom3 = ncread(fname,'lat');
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_200_sp.csv'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GMB_200_latlon.csv'
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/GeorgesNEC_deep_sp.csv'
+load [pt_root() '/data/xy_coastline.mat']
+load [pt_root() '/data/GMB_200_sp.csv']
+load [pt_root() '/data/GMB_200_latlon.csv']
+load [pt_root() '/data/GeorgesNEC_deep_sp.csv']
 
 
 GMB_x = GMB_200_sp(:,1)
@@ -188,7 +188,7 @@ for Month = 5 : -1 : 4
          DateStr = [num2str(Year),MonthStr,DayStr];                 
          
          % for depth_keeping runs
-         directory = ['C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments/no_bio_depth_keeping',num2str(year),'/standardsta_fit_',DateStr];
+         directory = [[pt_root() '/experiments/no_bio_depth_keeping'],num2str(year),'/standardsta_fit_',DateStr];
 
          % for passive runs
       %   directory = ['/Users/fengzhixuan/Documents/GoM_Project_Postdoc/Initialization/Ensemble_files/JordanBasinFIT/passive/JB_fit_',DateStr];
@@ -365,7 +365,7 @@ for k = 1:length(openFids)
     fclose(openFids(k));
 end
 
-cd 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments'
+cd [pt_root() '/experiments']
 
 end
 

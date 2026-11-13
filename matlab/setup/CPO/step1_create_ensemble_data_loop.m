@@ -7,8 +7,8 @@ clc;clear
 % must updat year manually
 
 year=2015;
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
+addpath(genpath([pt_root() '/data']))
 
 load 'midcoast.csv'
 load 'WB_Polygon.txt'

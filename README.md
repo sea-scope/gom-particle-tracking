@@ -2,7 +2,16 @@
 
 How to set up, run and analyse the CINAR *Calanus finmarchicus* particle-tracking experiments: FVCOM-driven FISCM runs on the WHOI HPC (poseidon), followed by connectivity and retention analysis. Written October 2026 from the scripts used for the 2025 experiments and the 2026 GMB retention rerun.
 
-Paths below are relative to `PT_workflow/` unless they start with `/vortexfs1` (poseidon) or `/drives/c` (MobaXterm local terminal). Each section says which lines to edit.
+This is the `sea-scope/gom-particle-tracking` repo (formerly the local folder `PT_workflow`). Paths below are relative to the repo root unless they start with `/vortexfs1` (poseidon) or `/drives/c` (MobaXterm local terminal). Each section says which lines to edit.
+
+**Paths (2026-11-13).**
+- **MATLAB:** every local path is built from `pt_root()`, the repo root wherever it lives, e.g. `[pt_root() '/data/GMB_150_latlon.csv']`.
+  - Generated FISCM inputs go to `pt_work()` (`work/`, gitignored).
+  - Put the repo root on the MATLAB path once (`addpath('<repo root>')`, then `savepath`), or run scripts with the repo root as the current folder.
+- **R:** open `gom-particle-tracking.Rproj`, so scripts run from the repo root. `settings.R` holds the paths outside the repo (the connectivity records in `CINAR_results`; the right whale repo next to this one).
+- **Outputs used by the analyses** are in `outputs/` (section 1).
+- **Large files** (`data/gom3_gridinfo.nc`, `data/gom4_gridinfo.nc`, `data/test_releases/`, `data/GOM3_grid.mat`) are not in git. Copy them into `data/` from `sea-scope-data/particle_tracking/`.
+- **Third-party MATLAB code:** see `THIRD_PARTY.md`.
 
 ---
 
@@ -30,11 +39,16 @@ Paths below are relative to `PT_workflow/` unless they start with `/vortexfs1` (
 
 ## 1. What is in this folder
 
-`C:\Users\camer\Desktop\Particle_Tracking\PT_workflow\` holds the whole local workflow for every particle-tracking experiment: the code that builds inputs, the code that runs on poseidon, the post-processing and R analysis, the polygons and grids they load, and one folder per experiment with the job script actually used and its QC. The FVCOM hindcast, the FISCM build and the FISCM outputs live on the HPC (section 3). Reorganized 2026-10-22; `context/reorg_manifest_2026-10-22.txt` lists where every file came from, and the pre-reorganization state is backed up in OneDrive (`Particle Tracking backup 20261022`).
+The repo holds the whole local workflow for every particle-tracking experiment: the code that builds inputs, the code that runs on poseidon, the post-processing and R analysis, the polygons and grids they load, and one folder per experiment with the job script actually used and its QC. The FVCOM hindcast, the FISCM build and the FISCM outputs live on the HPC (section 3). Reorganized 2026-10-22; `context/reorg_manifest_2026-10-22.txt` lists where every file came from, and the pre-reorganization state is backed up in OneDrive (`Particle Tracking backup 20261022`).
 
 | Folder | What it holds |
 |---|---|
 | `README.md` | this guide |
+| `pt_root.m`, `pt_work.m` | the repo root and the local staging folder; every MATLAB path is built from them |
+| `settings.R`, `gom-particle-tracking.Rproj` | paths outside the repo for the R scripts; open the `.Rproj` so R runs from the repo root |
+| `outputs/connectivity/` | `combined_PT_data.csv` (all connectivity records, built by `r/connectivity/PT_Record_combine.R`); `cpo/` the normalised backward and forward connectivity used by the sand lance analysis |
+| `outputs/retention/` | the GMB retention tables (`PT_retention_GMB_superD_Forward_Jul.csv` GoM3, `..._gom4_...` GoM4, `PT_retention_curves_...` daily curves, `PT_retention_all.csv` the 2025 values for the record), `PT_retention_trailing28_GMB_superD_Jul.csv` (the right whale retention input), and the figure and table folders `retention_v3/` and `retention_trailing28/` |
+| `THIRD_PARTY.md` | the third-party MATLAB code in `matlab/toolbox/` and its licence status |
 | `context/` | `RUNBOOK.md` (command sheet for a new experiment, with lessons from the 2026 runs), `GMB_retention_analysis.md` (local copy of the retention write-up; the live version is the Claude Doc linked at its top), `fiscm_build.md` (FISCM build and the source-diff placeholder), the reorganization manifest |
 | `matlab/setup/CINAR/` | ensemble (input-generation) scripts for the CINAR experiments, one per experiment (table in section 5) |
 | `matlab/setup/CPO/`, `matlab/setup/other/` | the same for the CPO (Stellwagen / western Gulf of Maine strata) and other projects |
@@ -47,7 +61,7 @@ Paths below are relative to `PT_workflow/` unless they start with `/vortexfs1` (
 | `hpc/` | runs on poseidon: `sbatch_fiscm_array_template.sh` (FISCM job array, start here), `check_fiscm_outputs.sh` (output QC), `sbatch_retention_v3.sh` (retention post-processing job), `check_gom4_inputs.sh` (GoM3/GoM4 namelist diff), `NECOFS_*` (download / check GoM4 forcing) |
 | `r/retention/` | `GMB_retention_v3.R` (figures and tables, GoM3), `GMB_retention_gom4_QC.R` (GoM4 checks against GoM3), `GMB_retention_trailing28.R` (WP10 predictor file + exploration), `GMB_retention_decay_explore.R`, `GMB_retention_slide_NARWC.R` (NARWC 2026 slide), `GMB_retention_figs_NARWC.R` (NARWC 2026 boxplots + curves) |
 | `r/connectivity/` | `PT_Record_combine.R` (builds `combined_PT_data.csv`), `PT_seasonal.R`, `PT_interannual.R`, GoM3-vs-GoM4 comparisons |
-| `data/` | every file the scripts load, flat (scripts use `.../PT_workflow/data/<file>`): polygons (`*_sp.csv` state-plane metres, same coordinates as FISCM x/y; `*_latlon.csv` lon/lat), coastlines (`xy_coastline.mat`, `GOM3_coast.mat`), `gom3_gridinfo.nc` / `gom4_gridinfo.nc` (~180 MB each, not in git) |
+| `data/` | every file the scripts load, flat (scripts use `[pt_root() '/data/<file>']`): polygons (`*_sp.csv` state-plane metres, same coordinates as FISCM x/y; `*_latlon.csv` lon/lat), coastlines (`xy_coastline.mat`, `GOM3_coast.mat`), `gom3_gridinfo.nc` / `gom4_gridinfo.nc` (~180 MB each, not in git) |
 | `data/test_releases/` | 6 GoM4 releases with FISCM output and known 2025 answers; the `local` test block of `PT_GMB_retention_v3.m` reads them |
 | `experiments/<EXP>/` | per experiment: the sbatch script actually used, and for the 2026 runs the run sheet, QC output and daily-curves CSV. **No inputs**: generated namelists are deleted after upload; the copies on poseidon sit next to the outputs (`PT_output/<EXP>/`) |
 | `archive/` | superseded code kept for the record: the 2025 retention scripts, `ulysee2`-era tests, old sbatch scripts, `.asv` autosaves, old figures, and `data/polygon_setup_versions/` (see below) |
@@ -57,9 +71,18 @@ Paths below are relative to `PT_workflow/` unless they start with `/vortexfs1` (
 - `archive/data/polygon_setup_versions/` holds the polygon CSVs that were in `Matlab_code/CINAR/setup`. Five of them (GMB_150 and GeorgesNEC_deep, both files; JB_deep lon/lat) **differ** from the `mydata` versions the scripts load. The `mydata` versions are the ones every run used, so they are canonical; `JB_deep_sp.csv` has no `mydata` counterpart. The others look like intermediate outputs of the `*_Depth_Boundary.m` scripts.
 - Two files referenced by older scripts were already missing before the reorganization: `HC_350_latlon.csv` (`Ensemble_HC_D_Back.m`) and `StandardStaDomain.dat` (two boundary scripts, one CPO map).
 
-**Results are not here.** Retention CSVs used by WP10 are in `SPM_calanus_biomass/Context/NARW/`; connectivity records and figures are in OneDrive `CINAR_results/`.
+**Results.**
+- The tables the analyses use are in `outputs/`. Until 2026-11-13 they lived in `SPM_calanus_biomass/Context/NARW/` and `Context/CPO/`.
+- The per-experiment connectivity records and their figures stay in `CINAR_results/` on the WHOI OneDrive (`PT_RECORD_DIR`, `PT_FIGURE_DIR` in `settings.R`).
 
-**Older scripts keep older paths.** Paths were updated in active code (anything outside `archive/`). Server scripts (`*_ulysee3.m`) still point at `/srv/jilab-rw/cthompson/...` (section 12).
+**Older scripts keep older paths.**
+- Paths were updated in active code (anything outside `archive/`).
+- Server scripts (`*_ulysee3.m`) still point at `/srv/jilab-rw/cthompson/...` (section 12).
+- A few older scripts still hard-code paths outside the repo, and need editing before use:
+  - WHOI OneDrive: `CINAR_Setup_figure.m` (figure output), `export_for_R.m`, `Data_layer_Polygons*.m`;
+  - `vast_local`: `SBNMS_map_habitat.m`;
+  - the pre-2026 folder name `Particle Tracking` (with a space): `Ensemble_file_generation_standard_station_gom3_nobio*.m`;
+  - `PT_extract.m`.
 
 ---
 
@@ -201,7 +224,7 @@ Start from the ensemble script closest to your design (`matlab/setup/CINAR/`). S
 
 | Line(s) | Setting | 2026 rerun value |
 |---|---|---|
-| 20–21 | paths to the toolbox and data | `C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox`, `.../PT_workflow/data` |
+| 20–21 | paths to the toolbox and data | `[pt_root() '/matlab/toolbox']`, `[pt_root() '/data']` (no edit needed) |
 | 24 | FVCOM grid file (`gom3_gridinfo.nc` / `gom4_gridinfo.nc`) | GoM3 |
 | 35, 40–41 | release polygon (`GMB_200_sp.csv`) | GMB_200 |
 | 64 | `XY_incr`, particle spacing in metres | 300 |
@@ -255,7 +278,7 @@ The doubled name matches the `INPUT_DIR` convention in the sbatch scripts, and t
 Thousands of small files transfer slowly one by one. Bundle them first. In a **MobaXterm local terminal** (prompt `/home/mobaxterm`; your C: drive is `/drives/c/`):
 
 ```bash
-cd /drives/c/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments
+cd /drives/c/Users/camer/sea-scope/gom-particle-tracking/experiments
 tar -czf GMB_superD_Forward_Jul.tar.gz --exclude=QC GMB_superD_Forward_Jul
 scp GMB_superD_Forward_Jul.tar.gz cameron.thompson@poseidon.whoi.edu:/vortexfs1/scratch/cameron.thompson/
 ```
@@ -365,7 +388,7 @@ Retention asks how long particles released inside a basin stay there. It is used
 The script reads every release's `fiscm_group_001.nc`, tests each particle's daily position against two polygons (GMB_200 and GMB_150), and writes one row per release.
 
 1. **Choose the experiment.** The script chooses its path set from the environment variable `PT_RUN_LOCATION`; the sbatch script sets it to `poseidon`. In the `poseidon` block, `exp_name` comes from `PT_EXP_NAME` (default `GMB_superD_Forward_Jul`) and `exp_dir` from `PT_EXP_DIR` (default `PT_output/<exp_name>` on share), both passed on the sbatch command line, e.g. `sbatch --export=ALL,PT_EXP_NAME=GMB_gom4_superD_Forward_Jul sbatch_retention_v3.sh`. `poly_dir` is where the two polygon CSVs are. Run locally without `PT_RUN_LOCATION`, the script uses the `local` block, which points at a small test folder.
-2. **Copy the script, `sbatch_retention_v3.sh` and `GMB_200_sp.csv` / `GMB_150_sp.csv`** to `/vortexfs1/share/jilab/cthompson/BOF_PT/` (only when one of them has changed). From a MobaXterm local terminal, `cd /drives/c/Users/camer/Desktop/Particle_Tracking/PT_workflow`, then:
+2. **Copy the script, `sbatch_retention_v3.sh` and `GMB_200_sp.csv` / `GMB_150_sp.csv`** to `/vortexfs1/share/jilab/cthompson/BOF_PT/` (only when one of them has changed). From a MobaXterm local terminal, `cd /drives/c/Users/camer/sea-scope/gom-particle-tracking`, then:
    ```bash
    scp matlab/postprocess/CINAR/PT_GMB_retention_v3.m hpc/sbatch_retention_v3.sh data/GMB_200_sp.csv data/GMB_150_sp.csv \
        cameron.thompson@poseidon.whoi.edu:/vortexfs1/share/jilab/cthompson/BOF_PT/
@@ -381,7 +404,7 @@ The script reads every release's `fiscm_group_001.nc`, tests each particle's dai
    ```bash
    R=cameron.thompson@poseidon.whoi.edu:/vortexfs1/share/jilab/cthompson/BOF_PT/PT_output/<EXP>
    scp $R/PT_retention_<EXP>.csv        /drives/c/Users/camer/Desktop/SPM_calanus_biomass/Context/NARW/
-   scp $R/PT_retention_curves_<EXP>.csv /drives/c/Users/camer/Desktop/Particle_Tracking/PT_workflow/experiments/<EXP>/
+   scp $R/PT_retention_curves_<EXP>.csv /drives/c/Users/camer/sea-scope/gom-particle-tracking/experiments/<EXP>/
    ```
 
 `matlab -batch` exits on its own, including on errors. Don't use `nohup matlab -r "run(...); exit"`: if the script errors, `exit` is never reached and MATLAB sits idle in the background.

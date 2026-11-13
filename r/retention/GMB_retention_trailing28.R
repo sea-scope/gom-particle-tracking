@@ -79,14 +79,15 @@ library(ggplot2)
 
 # ---- Settings ------------------------------------------------------------------------------
 
-narw_dir <- "C:/Users/camer/Desktop/SPM_calanus_biomass/Context/NARW"
-pt_dir   <- "C:/Users/camer/Desktop/Particle_Tracking/PT_workflow"
+narw_dir <- "outputs/retention"
+pt_dir   <- "."
 
 gom3_curves <- file.path(narw_dir, "PT_retention_curves_GMB_superD_Forward_Jul.csv")
 gom4_curves <- file.path(pt_dir, "experiments/GMB_gom4_superD_Forward_Jul/PT_retention_curves_GMB_gom4_superD_Forward_Jul.csv")
 gom3_rel    <- file.path(narw_dir, "PT_retention_GMB_superD_Forward_Jul.csv")
 gom4_rel    <- file.path(narw_dir, "PT_retention_GMB_gom4_superD_Forward_Jul.csv")
-wp10_bins   <- "C:/Users/camer/Desktop/SPM_calanus_biomass/data/narw/prepared/spue_bins.csv"
+source("settings.R")   # NARW_PREPARED_DIR (the right whale repo, next to this one)
+wp10_bins   <- file.path(NARW_PREPARED_DIR, "spue_bins.csv")
 
 out_file <- file.path(narw_dir, "PT_retention_trailing28_GMB_superD_Jul.csv")
 out_dir  <- file.path(narw_dir, "retention_trailing28")

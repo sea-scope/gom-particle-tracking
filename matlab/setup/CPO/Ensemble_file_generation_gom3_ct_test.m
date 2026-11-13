@@ -6,7 +6,7 @@
 clear all
 clc
 close all
-addpath(genpath('C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/matlab/toolbox'))
+addpath(genpath([pt_root() '/matlab/toolbox']))
 
 
 test ='absorb_dvm'
@@ -14,7 +14,7 @@ test ='absorb_dvm'
 
 
 %load '/Users/zhengchenzang/Desktop/Gbank/plot_script/map_station/data_files/GOM3_grid.mat'
-fname='C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/gom3_gridinfo.nc';
+fname=[pt_root() '/data/gom3_gridinfo.nc'];
 year=2016;
 yearstr=num2str(year);
 x_gom3 = ncread(fname,'x');
@@ -24,7 +24,7 @@ h_gom3 = ncread(fname,'h');
 lon_gom3 = ncread(fname,'lon');
 lat_gom3 = ncread(fname,'lat');
 
-load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/xy_coastline.mat'
+load [pt_root() '/data/xy_coastline.mat']
 
 %load 'C:/Users/camer/Desktop/Particle_Tracking/PT_workflow/data/StandardStaDomain.dat' % domain bry
 
@@ -192,7 +192,7 @@ for Month = 4  %
          
          % for depth_keeping runs
          %directory = ['C:/Users/camer/Desktop/Particle_Tracking/no_bio_depth_keeping',num2str(year),'/standardsta_fit_',DateStr];
-         directory = ['C:/Users/camer/Desktop/Particle_Tracking/test','/standardsta_fit_',test];
+         directory = [[pt_work() '/test'],'/standardsta_fit_',test];
  
          % for passive runs
       %   directory = ['/Users/fengzhixuan/Documents/GoM_Project_Postdoc/Initialization/Ensemble_files/JordanBasinFIT/passive/JB_fit_',DateStr];
@@ -202,7 +202,7 @@ for Month = 4  %
          cd(directory)
          
    %copyfile('/Users/fengzhixuan/Documents/GoM_Project_Postdoc/Initialization/Ensemble_files/sbatch_gom3.sh',directory);
-copyfile('C:/Users/camer/Desktop/Particle_Tracking/sbatch_fiscm_gom3.sh',directory);
+copyfile([pt_work() '/sbatch_fiscm_gom3.sh'],directory);
           %% unsure if using the correct sbatch fiscm file, this was copied from johns output folder
          % write nml file  
          nml_file = 'standard_sta_fit.nml';

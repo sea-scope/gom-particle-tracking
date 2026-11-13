@@ -1,8 +1,17 @@
+# Normalise line endings across Windows and macOS
+* text=auto
+*.m text eol=lf
+*.R text eol=lf
+*.md text eol=lf
+*.nml text eol=lf
+*.csv text
 # Shell scripts run on poseidon: always LF, whatever core.autocrlf says
 *.sh text eol=lf
 # Binary files: never touch
 *.mat binary
+*.nc binary
 *.png binary
+*.jpg binary
 *.gif binary
 *.tif binary
 *.pdf binary
