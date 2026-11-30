@@ -73,7 +73,7 @@ The repo holds the whole local workflow for every particle-tracking experiment: 
 
 **Results.**
 - The tables the analyses use are in `outputs/`. Until 2026-11-13 they lived in `SPM_calanus_biomass/Context/NARW/` and `Context/CPO/`.
-- The per-experiment connectivity records and their figures stay in `CINAR_results/` on the WHOI OneDrive (`PT_RECORD_DIR`, `PT_FIGURE_DIR` in `settings.R`).
+- The per-experiment connectivity records and their figures stay in `sea-scope-data/particle_tracking/CINAR_results/` in CT's Dropbox (`PT_RECORD_DIR`, `PT_FIGURE_DIR` in `settings.R`).
 
 **Older scripts keep older paths.**
 - Paths were updated in active code (anything outside `archive/`).
@@ -480,7 +480,7 @@ It must be run **from inside the experiment folder** (the one holding the year f
    find . -type f -name "*.csv" | while read -r file; do cp "$file" "$target_dir/${prefix}_$(basename "$file")"; done
    ```
    Then sort the per-year files (`*_<year>.csv`) into `PT_output_record_years/` and the all-year files (`*_PT_record_<DD>.csv`) into `PT_output_record_days/`, or keep only the all-year files (see the loop in Appendix C).
-2. **Copy the all-year files** (`<EXP>_PT_record_<DD>.csv`) into one local folder (currently `OneDrive …/CINAR_results/PT_output_record/`) and run `r/connectivity/PT_Record_combine.R`. It reads every `*_PT_record_<DD>.csv`, takes `EXPERIMENT` and `DD` from the file name, and writes `combined_PT_data.csv`.
+2. **Copy the all-year files** (`<EXP>_PT_record_<DD>.csv`) into one local folder (`PT_RECORD_DIR` in `settings.R`: `sea-scope-data/particle_tracking/CINAR_results/PT_output_record/`) and run `r/connectivity/PT_Record_combine.R`. It reads every `*_PT_record_<DD>.csv`, takes `EXPERIMENT` and `DD` from the file name, and writes `combined_PT_data.csv`.
 3. **Analyse.** `PT_seasonal.R` and `PT_interannual.R` show the conventions:
    - region counts (columns 10–17) ÷ `Particles` × 100 = **percent of particles** in each region;
    - GoM4 experiments are found by `"gom4"` in the name, relabelled and paired with their GoM3 twin;
