@@ -39,7 +39,7 @@ This is the `sea-scope/gom-particle-tracking` repo (formerly the local folder `P
 
 ## 1. What is in this folder
 
-The repo holds the whole local workflow for every particle-tracking experiment: the code that builds inputs, the code that runs on poseidon, the post-processing and R analysis, the polygons and grids they load, and one folder per experiment with the job script actually used and its QC. The FVCOM hindcast, the FISCM build and the FISCM outputs live on the HPC (section 3). Reorganized 2026-10-22; `context/reorg_manifest_2026-10-22.txt` lists where every file came from, and the pre-reorganization state is backed up in OneDrive (`Particle Tracking backup 20261022`).
+The repo holds the whole local workflow for every particle-tracking experiment: the code that builds inputs, the code that runs on poseidon, the post-processing and R analysis, the polygons and grids they load, and one folder per experiment with the job script actually used and its QC. The FVCOM hindcast, the FISCM build and the FISCM outputs live on the HPC (section 3). Reorganized 2026-10-22; `context/reorg_manifest_2026-10-22.txt` lists where every file came from, and the pre-reorganization state is backed up in `Cameron_Working_Files/particle_tracking/onedrive_archive/Particle Tracking backup 20261022` (Dropbox; moved from the WHOI OneDrive 2026-11-30).
 
 | Folder | What it holds |
 |---|---|
@@ -79,7 +79,7 @@ The repo holds the whole local workflow for every particle-tracking experiment: 
 - Paths were updated in active code (anything outside `archive/`).
 - Server scripts (`*_ulysee3.m`) still point at `/srv/jilab-rw/cthompson/...` (section 12).
 - A few older scripts still hard-code paths outside the repo, and need editing before use:
-  - WHOI OneDrive: `CINAR_Setup_figure.m` (figure output), `export_for_R.m`, `Data_layer_Polygons*.m`;
+  - the old WHOI OneDrive folders, which no longer exist (moved to Dropbox 2026-11-30): `CINAR_Setup_figure.m` (figure output), `export_for_R.m`, `Data_layer_Polygons*.m`;
   - `vast_local`: `SBNMS_map_habitat.m`;
   - the pre-2026 folder name `Particle Tracking` (with a space): `Ensemble_file_generation_standard_station_gom3_nobio*.m`;
   - `PT_extract.m`.
@@ -579,7 +579,7 @@ Run `ncdump -h fiscm_group_001.nc` on poseidon (after `module load netcdf/intel`
 
 ## Appendix C: Useful commands
 
-Most of these come from the lab notes ("Particle Tracking Process", OneDrive).
+Most of these come from the lab notes (`Particle Tracking Process.docx`, in `Cameron_Working_Files/particle_tracking/notes/`).
 
 ```bash
 # map WHOI network drives on Windows (cmd)

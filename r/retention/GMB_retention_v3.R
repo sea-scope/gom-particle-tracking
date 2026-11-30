@@ -3,7 +3,7 @@
 #
 # Figures and summary tables for the corrected GMB retention run.
 # Replaces GMB_retention.R / GMB_retention_v2.R / Retention_threshold_plot.R
-# (OneDrive R/CINAR), which used PT_retention_all.csv.
+# (OneDrive R/CINAR, now Dropbox _to_sort/onedrive/R/CINAR), which used PT_retention_all.csv.
 #
 # Input
 #   PT_retention_GMB_superD_Forward_Jul.csv  -- PT_GMB_retention_v3.m output
