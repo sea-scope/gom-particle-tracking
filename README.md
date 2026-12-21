@@ -34,6 +34,7 @@ This is the `sea-scope/gom-particle-tracking` repo (formerly the local folder `P
 15. [Appendix B: FISCM output file](#appendix-b-fiscm-output-file)
 16. [Appendix C: Useful commands](#appendix-c-useful-commands)
 17. [Appendix D: The 2025 retention error](#appendix-d-the-2025-retention-error)
+18. [Funding](#funding)
 
 ---
 
@@ -613,3 +614,11 @@ w; nproc; free -h; ps -eo user,pid,%cpu,%mem,etime,comm --sort=-%cpu | head -15
 The 2025 retention script (`PT_BOF_retention_ulysee3.m`, kept in `archive/matlab/`) produced `PT_retention_all.csv`, which was assembled by hand in Excel. It integrated the Kaplan–Meier survival curve from MATLAB's `ecdf` with `trapz`. That curve starts at the first exit time, not day 0, so the area before the first particle left was dropped. It also stored exit times one day late. Releases where no particle left scored 0. The error was largest when retention was highest, so the 2025 values misorder years (annual r = 0.40 with the corrected values).
 
 `PT_GMB_retention_v3.m` fixes this and keeps the old calculation as `old_method_mean_150`. Recomputed from the 2026 runs, it matches the 2025 file to 5 × 10⁻⁹ for all 1,769 overlapping releases, which confirms both that the runs are reproducible and that only the calculation was wrong. **Do not use `mean_retention_time` from `PT_retention_all.csv`.**
+
+---
+
+## Funding
+
+The CPO experiments in this repository were supported by the NOAA Climate Program Office under award NA22OAR4310557 to NERACOOS, with subawards to the University of Maine and the Woods Hole Oceanographic Institution. They are the Stellwagen Bank connectivity experiments of Thompson et al. (2025, https://doi.org/10.3389/fmars.2025.1527073): the setup in `matlab/setup/CPO/` and the normalised connectivity output in `outputs/connectivity/cpo/` used by the sand lance analysis (sea-scope/sbnms-sand-lance).
+
+These data and related items of information have not been formally disseminated by NOAA, and do not represent any agency determination, view, or policy.
